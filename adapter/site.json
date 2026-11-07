@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/@nt-neil/navide-cloud-agent-kit/schema/adapter.schema.json",
   "version": 1,
+  "kind": "display",
   "site": {
     "name": "Perplexity Computer",
     "home": "https://www.perplexity.ai/computer",
@@ -15,22 +16,5 @@
       "/login"
     ],
     "selectors": []
-  },
-  "composer": {
-    "selector": [
-      "textarea"
-    ],
-    "kind": "textarea"
-  },
-  "submit": {
-    "key": "Enter"
-  },
-  "busy": {
-    "selectors": [
-      "[aria-busy=\"true\"]"
-    ]
-  },
-  "reply": {
-    "selector": "[data-role=\"assistant\"]"
   }
 }

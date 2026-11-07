@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/@nt-neil/navide-cloud-agent-kit/schema/adapter.schema.json",
+  "version": 1,
+  "site": {
+    "name": "Perplexity Computer",
+    "home": "https://www.perplexity.ai/computer",
+    "hosts": [
+      "www.perplexity.ai",
+      "perplexity.ai"
+    ]
+  },
+  "signedOut": {
+    "urlPatterns": [
+      "/account",
+      "/login"
+    ],
+    "selectors": []
+  },
+  "composer": {
+    "selector": [
+      "textarea"
+    ],
+    "kind": "textarea"
+  },
+  "submit": {
+    "key": "Enter"
+  },
+  "busy": {
+    "selectors": [
+      "[aria-busy=\"true\"]"
+    ]
+  },
+  "reply": {
+    "selector": "[data-role=\"assistant\"]"
+  }
+}

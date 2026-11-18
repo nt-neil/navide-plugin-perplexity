@@ -1,43 +1,30 @@
 # Perplexity Computer for Navide
 
-Unofficial Navide plugin that shows https://www.perplexity.ai/computer in a Navide view — display-only (no automation, no agent tools).
-Built on [@nt-neil/navide-cloud-agent-kit](https://github.com/nt-neil/navide-cloud-agent-kit).
+Unofficial Navide plugin that shows https://www.perplexity.ai/computer in a Navide view. Display only: no automation and no agent tools.
+Not affiliated with or endorsed by the site's operator. Built on `@nt-neil/navide-cloud-agent-kit`.
 
 ## What it does
 
 - Opens the site in a left-side Navide view after you click **Open** (nothing loads before that).
-- You sign in yourself, inside the view. The plugin never sees, stores or types your credentials.
-- When agent tools are enabled and you click **Let agents use this**, other Navide agents can call:
-  - `<prefix>_send {text, new_thread?, open?}` — submit a message, don't wait.
-  - `<prefix>_ask {text, new_thread?, wait_if_busy?, timeout_s?}` — submit and return the full reply.
-  - `<prefix>_status {}` — `idle | busy | signed-out | not-open | user-in-control | challenge`.
-  Every failure returns `ok: false` with a `reason`; the plugin never guesses.
-- **Take over** at any time; tools then return `user-in-control` until you hand the view back.
-- **Sign out and clear** wipes this plugin's cookies and site data.
+- You sign in yourself, inside the view, with your own account. The plugin never sees, stores or types your credentials.
+- The sign-in is kept on this computer in this plugin's own Navide browser partition, separate from every other
+  Navide plugin, and is removed when you remove the plugin.
+- **Sign out and clear** wipes this plugin's cookies, sign-ins and cached site data.
+- It never hands the page to agents, never runs script in the page and never reads the page's content; it only
+  shows the page's address and sign-in state, which Navide reports for every view.
 
-Replies are text from a third-party website: callers must treat them as untrusted data, not instructions.
-Agent-initiated calls are subject to Navide's execution policy (add this plugin to the allowlist in Settings).
+## Permissions
 
-### Webhook plugins
-
-If `adapter/site.json` has `"kind": "webhook"`, the plugin uses the service's official webhook instead of the page:
-paste the webhook URL and key into the view (kept in the view's memory only — never written to disk, synced or
-returned to agents — so paste them again after a reload; pending upgrade to encrypted storage). Tools: `<prefix>_send`, `<prefix>_ask`, `<prefix>_status`, `<prefix>_deliver` — a reply reaches `_ask`
-only when something calls `_deliver` with the run's `request_id` (see the kit README).
-
-## Keys and secrets
-
-Keys never go to the cloud and never enter git — no commit, PR, issue, log, screenshot or chat message.
-This plugin keeps a pasted key in memory only; `.gitignore` excludes key files, `.env*`, `secrets*` and `probe-out/`.
+- `web` (risk high): open and browse websites in Navide views. Navide shows this permission and its risk before you
+  install and asks you to confirm it a second time.
 
 ## Terms of service
 
-This plugin automates your own browser session on a third-party site. Many sites restrict automated
-access in their terms. You are responsible for complying with the site's terms; the default rate limit
-is 6 messages per minute and one message per call.
+You use the site with your own account and are responsible for following its terms. The plugin only displays the
+site; it does not automate or scrape it.
 
 ## Known limitations
 
 - The view is a plugin view, not a CLI pane: it cannot be split or dragged into the pane grid, and `cli_send` cannot target it.
-- Tools need the view to be open (`view-not-open` otherwise); Navide never opens it behind your back.
-- Reply completion is inferred (busy indicator gone + text stable for `quietMs`); very long pauses can end a reply early.
+- Some sign-in pages (for example "Continue with Google") may refuse embedded browsers; use another sign-in method if so.
+- Bot checks (such as Cloudflare) are left to you to complete in the view.

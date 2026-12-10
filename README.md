@@ -5,7 +5,8 @@ Not affiliated with or endorsed by the site's operator. Built on `@nt-neil/navid
 
 ## What it does
 
-- Opens the site in a left-side Navide view after you click **Open** (nothing loads before that).
+- Adds a **Perplexity Computer** tab to the row of tabs at the top of Navide's left sidebar. Click the tab, then
+  **Open**: the site loads only after that.
 - You sign in yourself, inside the view, with your own account. The plugin never sees, stores or types your credentials.
 - The sign-in is kept on this computer in this plugin's own Navide browser partition, separate from every other
   Navide plugin, and is removed when you remove the plugin.

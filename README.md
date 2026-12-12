@@ -6,8 +6,11 @@ Not affiliated with or endorsed by the site's operator. Built on `@nt-neil/navid
 ## What it does
 
 - Adds a **Perplexity Computer** tab to the row of tabs at the top of Navide's left sidebar. Click the tab, then
-  **Open**: the site loads only after that.
-- You sign in yourself, inside the view, with your own account. The plugin never sees, stores or types your credentials.
+  **Open window**: the site opens in its own Navide window, and loads only after that click.
+  **Switch to window** brings the window back; **Close** closes the site. Closing the window closes the site too.
+- The tab shows **Please sign in** while the site is on a sign-in page, and **Complete the site check** while a
+  bot check is showing. It never claims you are signed in: it cannot read the page.
+- You sign in yourself, in that window, with your own account. The plugin never sees, stores or types your credentials.
 - The sign-in is kept on this computer in this plugin's own Navide browser partition, separate from every other
   Navide plugin, and is removed when you remove the plugin.
 - **Sign out and clear** wipes this plugin's cookies, sign-ins and cached site data.

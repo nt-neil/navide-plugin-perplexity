@@ -10,7 +10,8 @@
   },
   "permissions": {
     "system": [
-      "web"
+      "web",
+      "ui"
     ]
   },
   "marketplace": {
@@ -26,6 +27,13 @@
         "title": "Perplexity Computer",
         "icon": "assets/icon.png",
         "entry": "frontend/main/index.html"
+      },
+      {
+        "id": "window",
+        "kind": "custom",
+        "location": "window",
+        "title": "Perplexity Computer",
+        "entry": "frontend/window/index.html"
       }
     ],
     "commands": [
